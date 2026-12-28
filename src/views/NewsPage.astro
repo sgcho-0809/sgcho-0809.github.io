@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { news } from '../data/news';
+import { toLang, useTranslations } from '../i18n/ui';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const title = t('section.news');
+---
+
+<Layout title={title}>
+	<PageHeader title={title} />
+	<ul class="news">
+		{
+			news.map((item) => (
+				<li>
+					<time datetime={item.date}>{item.date.replace('-', '.')}</time>
+					<p>{item.text[lang]}</p>
+				</li>
+			))
+		}
+	</ul>
+</Layout>
+
+<style>
+	.news {
+		margin: 0;
+		padding: 24px 0 0;
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: 76px minmax(0, 1fr);
+		gap: 20px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	time {
+		color: var(--color-accent);
+		font-size: 14px;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.75;
+	}
+
+	p {
+		margin: 0;
+		font-size: 15px;
+		line-height: 1.75;
+	}
+
+	@media (max-width: 520px) {
+		li {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2px;
+		}
+	}
+</style>

@@ -10,7 +10,7 @@ export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'en';
 
 /** Top-level pages, in menu order. Each lives at /<slug>/ and /<lang>/<slug>/. */
-export const pages = ['about', 'research', 'projects', 'publications'] as const;
+export const pages = ['about', 'news', 'research', 'projects', 'publications'] as const;
 
 export type Page = (typeof pages)[number];
 
@@ -20,6 +20,7 @@ export const ui = {
 		'site.description':
 			'Sang-Gyu Cho — M.S. student at Hanyang University researching smart manufacturing simulation, digital twins, and collaborative intelligence for heterogeneous robots.',
 		'nav.about': 'About',
+		'nav.news': 'News',
 		'nav.research': 'Research',
 		'nav.projects': 'Projects',
 		'nav.publications': 'Publications',
@@ -39,12 +40,14 @@ export const ui = {
 		'profile.github': 'GitHub',
 		'profile.lab': 'Next Simulation Lab',
 		'section.about': 'About',
+		'section.news': 'News',
 		'section.research': 'Research Interests',
 		'section.projects': 'Projects',
 		'section.publications': 'Publications & Presentations',
 		'section.awards': 'Awards',
 		'section.skills': 'Skills',
 		'summary.about': 'Background, education, awards, and skills.',
+		'summary.news': 'Recent presentations, awards, and project updates.',
 		'summary.research': 'Digital twins, manufacturing simulation, and multi-robot collaboration.',
 		'summary.projects': 'Industry and government R&D projects with LG Electronics, KITECH, and KEIT.',
 		'summary.publications': 'Journal papers and conference presentations.',
@@ -59,6 +62,7 @@ export const ui = {
 		'site.description':
 			'조상규 — 한양대학교 산업경영공학과 석사과정. 스마트 제조 시뮬레이션, 디지털 트윈, 이기종 로봇 협업 지능을 연구합니다.',
 		'nav.about': '소개',
+		'nav.news': '소식',
 		'nav.research': '연구',
 		'nav.projects': '프로젝트',
 		'nav.publications': '논문',
@@ -78,12 +82,14 @@ export const ui = {
 		'profile.github': 'GitHub',
 		'profile.lab': '차세대시뮬레이션연구실',
 		'section.about': '소개',
+		'section.news': '소식',
 		'section.research': '연구 분야',
 		'section.projects': '프로젝트',
 		'section.publications': '논문 및 발표',
 		'section.awards': '수상',
 		'section.skills': '기술',
 		'summary.about': '학력, 경력, 수상, 보유 기술',
+		'summary.news': '최근 발표, 수상, 과제 소식',
 		'summary.research': '디지털 트윈, 제조 시뮬레이션, 이기종 로봇 협업',
 		'summary.projects': 'LG전자 · KITECH · KEIT 산학 및 국가 R&D 과제',
 		'summary.publications': '학술지 논문과 학회 발표',
@@ -98,6 +104,7 @@ export const ui = {
 		'site.description':
 			'チョ・サンギュ — 漢陽大学校 産業経営工学科 修士課程。スマート製造シミュレーション、デジタルツイン、異種ロボットの協調知能を研究しています。',
 		'nav.about': 'プロフィール',
+		'nav.news': 'ニュース',
 		'nav.research': '研究',
 		'nav.projects': 'プロジェクト',
 		'nav.publications': '業績',
@@ -117,12 +124,14 @@ export const ui = {
 		'profile.github': 'GitHub',
 		'profile.lab': 'Next Simulation Lab',
 		'section.about': 'プロフィール',
+		'section.news': 'ニュース',
 		'section.research': '研究分野',
 		'section.projects': 'プロジェクト',
 		'section.publications': '論文・発表',
 		'section.awards': '受賞',
 		'section.skills': 'スキル',
 		'summary.about': '学歴、経歴、受賞、スキル',
+		'summary.news': '最近の発表、受賞、プロジェクトの近況',
 		'summary.research': 'デジタルツイン、製造シミュレーション、異種ロボット協調',
 		'summary.projects': 'LGエレクトロニクス・KITECH・KEITとの産学連携および国家R&D課題',
 		'summary.publications': '学術論文と学会発表',
@@ -137,6 +146,7 @@ export const ui = {
 		'site.description':
 			'Sang-Gyu Cho — 汉阳大学产业经营工学专业硕士研究生，研究智能制造仿真、数字孪生与异构机器人协同智能。',
 		'nav.about': '简介',
+		'nav.news': '动态',
 		'nav.research': '研究',
 		'nav.projects': '项目',
 		'nav.publications': '论文',
@@ -156,12 +166,14 @@ export const ui = {
 		'profile.github': 'GitHub',
 		'profile.lab': 'Next Simulation Lab',
 		'section.about': '简介',
+		'section.news': '动态',
 		'section.research': '研究方向',
 		'section.projects': '项目',
 		'section.publications': '论文与学术报告',
 		'section.awards': '获奖',
 		'section.skills': '技能',
 		'summary.about': '教育背景、经历、获奖与技能',
+		'summary.news': '近期报告、获奖与项目动态',
 		'summary.research': '数字孪生、制造仿真、异构机器人协同',
 		'summary.projects': '与 LG电子、KITECH、KEIT 合作的产学及国家研发项目',
 		'summary.publications': '期刊论文与学术会议报告',
