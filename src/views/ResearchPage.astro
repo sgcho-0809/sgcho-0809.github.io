@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { research } from '../data/research';
+import { pageTitleKey, toLang, useTranslations } from '../i18n/ui';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const title = t(pageTitleKey('research'));
+---
+
+<Layout title={title}>
+	<PageHeader title={title} />
+	<div class="topics">
+		{
+			research.map((topic) => (
+				<article class="entry" id={topic.id}>
+					<h2>{topic.title[lang]}</h2>
+					<h3 class="question">{topic.question[lang]}</h3>
+					<p>{topic.body[lang]}</p>
+					{topic.results && (
+						<div class="results">
+							<h4>{t('research.results')}</h4>
+							<p>{topic.results[lang]}</p>
+						</div>
+					)}
+					<RelatedLinks refs={topic.refs} />
+				</article>
+			))
+		}
+	</div>
+</Layout>
+
+<style>
+	.topics {
+		padding-top: 24px;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 21px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 1.4;
+	}
+
+	.entry .question {
+		margin-top: 6px;
+		color: var(--color-accent);
+		font-size: 16px;
+	}
+
+	.results {
+		margin-top: 16px;
+		padding: 14px 16px;
+		border-left: 3px solid var(--color-teal);
+		border-radius: 0 8px 8px 0;
+		background: var(--color-surface);
+	}
+
+	h4 {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.results p {
+		margin-top: 4px;
+	}
+</style>

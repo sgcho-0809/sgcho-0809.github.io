@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { projects } from '../data/projects';
+import { pageTitleKey, toLang, useTranslations, type UiKey } from '../i18n/ui';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const title = t(pageTitleKey('projects'));
+
+const groups: { id: string; titleKey: UiKey; items: typeof projects }[] = [
+	{ id: 'featured', titleKey: 'projects.featured', items: projects.filter((p) => p.featured) },
+	{ id: 'other', titleKey: 'projects.other', items: projects.filter((p) => !p.featured) },
+];
+---
+
+<Layout title={title}>
+	<PageHeader title={title} />
+	{
+		groups.map((group) => (
+			<section id={group.id}>
+				<h2 class="section-title">{t(group.titleKey)}</h2>
+				{group.items.map((project) => (
+					<article class="entry" id={project.id}>
+						<p class="meta">
+							<span>{project.org[lang]}</span>
+							<span class="date">
+								{project.period}
+								{project.ongoing && ` – ${t('common.present')}`}
+							</span>
+						</p>
+						<h3>{project.title[lang]}</h3>
+						<p>{project.summary[lang]}</p>
+						<ul class="tags">
+							{project.tech.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+						<details class="more">
+							<summary>{t('common.details')}</summary>
+							{project.contribution && (
+								<>
+									<h4>{t('projects.contribution')}</h4>
+									<p>{project.contribution[lang]}</p>
+								</>
+							)}
+							{project.outcome && (
+								<>
+									<h4>{t('projects.outcome')}</h4>
+									<p>{project.outcome[lang]}</p>
+								</>
+							)}
+							{project.details && (
+								<>
+									<h4>{t('projects.contributionOutcome')}</h4>
+									<p>{project.details[lang]}</p>
+								</>
+							)}
+						</details>
+						<RelatedLinks refs={project.refs} />
+					</article>
+				))}
+			</section>
+		))
+	}
+</Layout>
+
+<style>
+	section:first-of-type {
+		padding-top: 32px;
+	}
+</style>

@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { advisor, awards, education, experience, skills } from '../data/about';
+import { profile } from '../data/profile';
+import { resolveRef } from '../data/refs';
+import { pageTitleKey, toLang, useTranslations } from '../i18n/ui';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const title = t(pageTitleKey('about'));
+const thesisLink = resolveRef({ page: 'publications', id: 'thesis' }, lang);
+---
+
+<Layout title={title}>
+	<PageHeader title={title} />
+	<div class="intro">
+		<p>{t('about.intro')}</p>
+		<p>{t('about.focus')}</p>
+	</div>
+
+	<section id="education">
+		<h2 class="section-title">{t('section.education')}</h2>
+		<ul class="timeline">
+			{
+				education.map((item, index) => (
+					<li>
+						<span class="period">{item.period}</span>
+						<div>
+							<p>{item.text[lang]}</p>
+							{index === 0 && (
+								<p class="sub">
+									<a href={profile.lab} target="_blank" rel="noopener">
+										{t('profile.lab')}
+									</a>
+									<span>
+										{t('about.advisor')} {advisor[lang]}
+									</span>
+									<a href={thesisLink.href}>{thesisLink.label} →</a>
+								</p>
+							)}
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section id="experience">
+		<h2 class="section-title">{t('section.experience')}</h2>
+		<ul class="timeline">
+			{
+				experience.map((item) => (
+					<li>
+						<span class="period">{item.period}</span>
+						<p>{item.text[lang]}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section id="awards">
+		<h2 class="section-title">{t('section.awards')}</h2>
+		<ul class="timeline">
+			{
+				awards.map((item) => (
+					<li>
+						<span class="period">{item.period}</span>
+						<p>{item.text[lang]}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section id="skills">
+		<h2 class="section-title">{t('section.skills')}</h2>
+		<ul class="skills">
+			{
+				skills.map((skill) => {
+					const link = resolveRef(skill.ref, lang);
+					return (
+						<li>
+							<strong>{skill.name}</strong>
+							<span>{skill.use[lang]}</span>
+							<a href={link.href}>{link.label} →</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</section>
+</Layout>
+
+<style>
+	.intro {
+		max-width: 720px;
+		padding-top: 16px;
+	}
+
+	.intro p {
+		margin: 0 0 16px;
+		font-size: 17px;
+		line-height: 1.75;
+	}
+
+	.timeline .sub {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 16px;
+		margin-top: 4px;
+		color: var(--color-muted);
+		font-size: 14px;
+	}
+
+	.sub a,
+	.skills a {
+		text-decoration: none;
+	}
+
+	.sub a:hover,
+	.skills a:hover {
+		text-decoration: underline;
+	}
+
+	.skills {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+		gap: 14px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.skills li {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 16px 18px;
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		font-size: 14px;
+	}
+
+	.skills strong {
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.skills span {
+		flex: 1;
+		color: var(--color-muted);
+	}
+
+	.skills a {
+		margin-top: 6px;
+		font-size: 13px;
+		overflow-wrap: anywhere;
+	}
+</style>

@@ -1,0 +1,203 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Authors from '../components/Authors.astro';
+import PageHeader from '../components/PageHeader.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { coauthored, journal, nslPublications, talks, thesis } from '../data/publications';
+import type { ExternalLink } from '../data/types';
+import { pageTitleKey, toLang, useTranslations } from '../i18n/ui';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const title = t(pageTitleKey('publications'));
+
+const venue = (v: { ko: string; en: string }) => (lang === 'ko' ? v.ko : v.en);
+const authors = (a: { ko: string[]; en?: string[] }) => (lang === 'ko' ? a.ko : (a.en ?? a.ko));
+const linkLabel = (link: ExternalLink) => (typeof link.label === 'string' ? link.label : link.label[lang]);
+---
+
+<Layout title={title}>
+	<PageHeader title={title} />
+
+	<section id="journal">
+		<h2 class="section-title">{t('pub.journal')}</h2>
+		{
+			journal.map((paper) => (
+				<article class="entry" id={paper.id}>
+					<p class="meta">
+						<span class="date">{paper.date}</span>
+						<span>{paper.index}</span>
+					</p>
+					<h3>{paper.titleKo}</h3>
+					<p class="title-en">{paper.titleEn}</p>
+					<Authors names={authors(paper.authors)} />
+					<p class="venue">
+						<em>{venue(paper.venue)}</em>, {paper.citation}.
+					</p>
+					<p class="links">
+						{paper.links.map((link) => (
+							<a href={link.href} target="_blank" rel="noopener">
+								{linkLabel(link)} ↗
+							</a>
+						))}
+					</p>
+					<details class="more">
+						<summary>{t('common.details')}</summary>
+						<h4>{t('pub.findings')}</h4>
+						<p>{paper.findings[lang]}</p>
+					</details>
+					<RelatedLinks refs={paper.refs} />
+				</article>
+			))
+		}
+	</section>
+
+	<section id="theses">
+		<h2 class="section-title">{t('pub.thesis')}</h2>
+		<article class="entry" id={thesis.id}>
+			<p class="meta">
+				<span class="date">{thesis.date}</span>
+				<span>{thesis.school[lang]}</span>
+			</p>
+			<h3>{thesis.titleKo}</h3>
+			<p class="title-en">{thesis.titleEn}</p>
+			<Authors names={authors(thesis.authors)} />
+			<p class="status">{thesis.status[lang]}</p>
+			<details class="more">
+				<summary>{t('common.details')}</summary>
+				<h4>{t('pub.summary')}</h4>
+				<p>{thesis.summary[lang]}</p>
+			</details>
+			<RelatedLinks refs={thesis.refs} />
+		</article>
+	</section>
+
+	<section id="talks">
+		<h2 class="section-title">{t('pub.oral')}</h2>
+		{
+			talks.map((talk) => (
+				<article class="entry" id={talk.id}>
+					<p class="meta">
+						<span class="date">{talk.date}</span>
+						<span>{talk.place[lang]}</span>
+					</p>
+					<h3>{talk.titleKo}</h3>
+					<p class="title-en">{talk.titleEn}</p>
+					<Authors names={authors(talk.authors)} />
+					<p class="venue">{venue(talk.venue)}</p>
+					{talk.links.length > 0 && (
+						<p class="links">
+							{talk.links.map((link) => (
+								<a href={link.href} target="_blank" rel="noopener">
+									{linkLabel(link)} ↗
+								</a>
+							))}
+						</p>
+					)}
+					{talk.results && (
+						<details class="more">
+							<summary>{t('common.details')}</summary>
+							<h4>{t('pub.results')}</h4>
+							<p>{talk.results[lang]}</p>
+						</details>
+					)}
+					<RelatedLinks refs={talk.refs} />
+				</article>
+			))
+		}
+	</section>
+
+	<section id="coauthored">
+		<h2 class="section-title">{t('pub.coauthored')}</h2>
+		<div class="entry">
+			<p class="meta">
+				<span class="date">{coauthored.date}</span>
+				<span>{venue(coauthored.venue)}</span>
+			</p>
+			<ul class="papers">
+				{
+					coauthored.papers.map((paper) => (
+						<li>
+							<span class="paper-title">{paper.title}</span>
+							<Authors names={paper.authors} />
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<p class="links all">
+			<a href={nslPublications} target="_blank" rel="noopener">{t('pub.nslAll')} ↗</a>
+		</p>
+	</section>
+</Layout>
+
+<style>
+	section:first-of-type {
+		padding-top: 32px;
+	}
+
+	.title-en {
+		margin-top: 4px;
+		color: var(--color-muted);
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.venue,
+	.status {
+		font-size: 14px;
+	}
+
+	.entry .venue,
+	.entry .status {
+		margin-top: 4px;
+	}
+
+	.status {
+		color: var(--color-muted);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		font-size: 14px;
+	}
+
+	.links a {
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		text-decoration: underline;
+	}
+
+	.links.all {
+		margin: 16px 0 0;
+	}
+
+	.papers {
+		margin: 8px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.papers li {
+		padding: 12px 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.papers li:first-child {
+		border-top: none;
+		padding-top: 4px;
+	}
+
+	.paper-title {
+		font-size: 15px;
+		font-weight: 500;
+	}
+
+	.papers :global(.authors) {
+		margin-top: 2px;
+	}
+</style>

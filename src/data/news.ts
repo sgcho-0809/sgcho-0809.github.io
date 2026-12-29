@@ -1,9 +1,12 @@
 import type { Lang } from '../i18n/ui';
+import type { Ref } from './types';
 
 /** One news entry. `date` is 'YYYY-MM', or 'YYYY' when the month is unknown. List newest first. */
 export interface NewsItem {
 	date: string;
 	text: Record<Lang, string>;
+	/** Optional card on another page with the full story. */
+	ref?: Ref;
 }
 
 export const news: NewsItem[] = [
@@ -17,13 +20,24 @@ export const news: NewsItem[] = [
 		},
 	},
 	{
+		date: '2026-12',
+		text: {
+			en: 'I connected three TETRA-DSV-M mobile robots to a single control station in the lab and integrated them with a simulation.',
+			ko: '실험실의 TETRA-DSV-M 자율이동로봇 3대를 한 PC에서 관제하고 시뮬레이션과 연동했습니다.',
+			ja: '研究室の自律移動ロボットTETRA-DSV-M 3台を1台のPCで管理し、シミュレーションと連携させました。',
+			zh: '我在实验室通过一台电脑集中管理三台 TETRA-DSV-M 自主移动机器人，并将其与仿真系统连接。',
+		},
+		ref: { page: 'projects', id: 'fleet' },
+	},
+	{
 		date: '2026-11',
 		text: {
-			en: 'Our lab (NSL) was selected for the Silver Award in the University Division of the KSCDE CDE DX Awards 2026 for "VC Studio: An MCC-Based Integrated Virtual Commissioning Platform for Manufacturing Equipment." The award ceremony is scheduled for January 28, 2027, at Mona Yongpyong (formerly Yongpyong Resort).',
-			ko: '한국CDE학회 「CDE DX Awards 2026」 대학 부문에서 「VC Studio: MCC 기반 제조설비 가상시운전 통합 플랫폼」으로 연구실(NSL)이 은상을 수상할 예정입니다. 시상식은 2027년 1월 28일(목) 모나용평(구 용평리조트)에서 열릴 예정입니다.',
-			ja: '韓国CDE学会「CDE DX Awards 2026」大学部門で、「VC Studio：MCCベースの製造設備バーチャルコミッショニング統合プラットフォーム」により研究室(NSL)が銀賞を受賞する予定です。授賞式は2027年1月28日(木)にモナ龍平(旧 龍平リゾート)で開催される予定です。',
-			zh: '本实验室(NSL)凭借《VC Studio：基于 MCC 的制造设备虚拟调试集成平台》将荣获韩国CDE学会「CDE DX Awards 2026」大学组银奖。颁奖典礼预计于 2027 年 1 月 28 日(周四)在 Mona 龙平(原龙平度假村)举行。',
+			en: 'Our lab’s virtual commissioning platform, VC Studio, was selected for the Silver Award in the University Division of the CDE DX Awards 2026. The ceremony is scheduled for January 28, 2027.',
+			ko: '연구실에서 개발한 가상시운전 플랫폼 VC Studio가 한국CDE학회 CDE DX Awards 2026 대학 부문 은상에 선정됐습니다. 시상식은 2027년 1월 28일로 예정돼 있습니다.',
+			ja: '研究室で開発した仮想試運転プラットフォーム「VC Studio」がCDE DX Awards 2026の大学部門で銀賞に選ばれました。授賞式は2027年1月28日の予定です。',
+			zh: '实验室开发的虚拟调试平台 VC Studio 入选 CDE DX Awards 2026 大学组银奖。颁奖仪式定于 2027 年 1 月 28 日举行。',
 		},
+		ref: { page: 'projects', id: 'vc' },
 	},
 	{
 		date: '2026-08',
@@ -44,6 +58,16 @@ export const news: NewsItem[] = [
 		},
 	},
 	{
+		date: '2026-06',
+		text: {
+			en: 'Our study of inline rework in catheter production appeared in the Journal of the Korea Society for Simulation, 35(2), 13–23.',
+			ko: '카테터 검사 직후 재작업품을 생산라인에 다시 투입하는 방식을 분석한 공동연구가 한국시뮬레이션학회 논문지 35권 2호에 게재됐습니다.',
+			ja: 'カテーテルの検査直後に再加工品をラインへ戻す方式を分析した共著論文が、韓国シミュレーション学会論文誌第35巻第2号に掲載されました。',
+			zh: '我们关于导管生产中在线返工流程的合作论文发表于《韩国仿真学会论文集》第 35 卷第 2 期。',
+		},
+		ref: { page: 'publications', id: 'inline-rework' },
+	},
+	{
 		date: '2026-04',
 		text: {
 			en: 'Joined an LG Electronics project on advancing virtual commissioning and developing validation simulation modules.',
@@ -59,15 +83,6 @@ export const news: NewsItem[] = [
 			ko: '한국CDE학회 2026 동계학술대회(평창)에서 카테터 생산라인 Cycle Time 분석을 위한 단독·연동형 시뮬레이터 구현 방식 비교 연구를 구두 발표했습니다.',
 			ja: '韓国CDE学会 2026年冬季学術大会(平昌)で、カテーテル生産ラインのサイクルタイム分析における単独型・連動型シミュレータの比較について口頭発表しました。',
 			zh: '在韩国CDE学会 2026 冬季学术大会(平昌)上口头报告了用于导管生产线节拍时间分析的独立式与联动式仿真器比较研究。',
-		},
-	},
-	{
-		date: '2026-02',
-		text: {
-			en: 'Paper on a DEVS-based automated inline rework loop for catheter manufacturing published in the Journal of the Korea Society for Simulation (vol. 35, no. 2).',
-			ko: '카테터 제조 공정의 DEVS 기반 자동화 Inline Rework Loop 설계 연구가 한국시뮬레이션학회 논문지(35권 2호)에 게재되었습니다.',
-			ja: 'カテーテル製造工程のDEVSベース自動インラインリワークループに関する論文が韓国シミュレーション学会論文誌(第35巻第2号)に掲載されました。',
-			zh: '关于导管制造工艺中基于 DEVS 的自动化在线返工回路的论文发表于《韩国仿真学会论文志》(第35卷第2期)。',
 		},
 	},
 	{

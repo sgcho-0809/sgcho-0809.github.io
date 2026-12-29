@@ -1,0 +1,31 @@
+---
+import { selfNames } from '../data/publications';
+
+interface Props {
+	names: string[];
+}
+
+const { names } = Astro.props;
+---
+
+<p class="authors">
+	{
+		names.map((name, index) => (
+			<>
+				{index > 0 && ', '}
+				{selfNames.includes(name) ? <strong>{name}</strong> : name}
+			</>
+		))
+	}
+</p>
+
+<style>
+	.authors {
+		margin: 8px 0 0;
+		font-size: 14px;
+	}
+
+	strong {
+		font-weight: 700;
+	}
+</style>

@@ -1,0 +1,46 @@
+---
+import { resolveRef } from '../data/refs';
+import type { Ref } from '../data/types';
+import { toLang, useTranslations } from '../i18n/ui';
+
+interface Props {
+	refs: Ref[];
+}
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const links = Astro.props.refs.map((ref) => resolveRef(ref, lang));
+---
+
+{
+	links.length > 0 && (
+		<p class="related">
+			<span>{t('common.related')}</span>
+			{links.map((link) => (
+				<a href={link.href}>{link.label} →</a>
+			))}
+		</p>
+	)
+}
+
+<style>
+	.related {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		margin: 14px 0 0;
+		font-size: 14px;
+	}
+
+	span {
+		color: var(--color-muted);
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+</style>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { news } from '../data/news';
+import { resolveRef } from '../data/refs';
 import { toLang, useTranslations } from '../i18n/ui';
 
 const lang = toLang(Astro.currentLocale);
@@ -13,12 +14,22 @@ const title = t('section.news');
 	<PageHeader title={title} />
 	<ul class="news">
 		{
-			news.map((item) => (
-				<li>
-					<time datetime={item.date}>{item.date.replace('-', '.')}</time>
-					<p>{item.text[lang]}</p>
-				</li>
-			))
+			news.map((item) => {
+				const link = item.ref && resolveRef(item.ref, lang);
+				return (
+					<li>
+						<time datetime={item.date}>{item.date.replace('-', '.')}</time>
+						<div>
+							<p>{item.text[lang]}</p>
+							{link && (
+								<a class="more" href={link.href}>
+									{link.label} →
+								</a>
+							)}
+						</div>
+					</li>
+				);
+			})
 		}
 	</ul>
 </Layout>
@@ -50,6 +61,17 @@ const title = t('section.news');
 		margin: 0;
 		font-size: 15px;
 		line-height: 1.75;
+	}
+
+	.more {
+		display: inline-block;
+		margin-top: 2px;
+		font-size: 13px;
+		text-decoration: none;
+	}
+
+	.more:hover {
+		text-decoration: underline;
 	}
 
 	@media (max-width: 520px) {
