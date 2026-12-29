@@ -51,11 +51,12 @@ export const news: NewsItem[] = [
 	{
 		date: '2026-06',
 		text: {
-			en: 'Gave an oral presentation on hierarchical DEVS modeling for team-based collaboration of heterogeneous AMRs at the KIIE 2026 Spring Conference (Gyeongju).',
-			ko: '대한산업공학회 2026 춘계공동학술대회(경주)에서 이기종 AMR의 팀 기반 협업 운영을 위한 계층적 DEVS 모델링 연구를 구두 발표했습니다.',
-			ja: '大韓産業工学会 2026年春季共同学術大会(慶州)で、異種AMRのチーム協調運用のための階層的DEVSモデリングについて口頭発表しました。',
-			zh: '在大韩产业工学会 2026 春季联合学术大会(庆州)上口头报告了面向异构 AMR 团队协同运营的分层 DEVS 建模研究。',
+			en: 'Gave an oral presentation on hierarchical DEVS modeling for team-based collaboration of heterogeneous AMRs at the 2026 Joint Spring Conference of the Korea Society for Simulation (Gyeongju).',
+			ko: '한국시뮬레이션학회 2026 춘계공동학술대회(경주)에서 이기종 AMR의 팀 기반 협업 운영을 위한 계층적 DEVS 모델링 연구를 구두 발표했습니다.',
+			ja: '韓国シミュレーション学会 2026年春季共同学術大会(慶州)で、異種AMRのチーム協調運用のための階層的DEVSモデリングについて口頭発表しました。',
+			zh: '在韩国仿真学会 2026 春季联合学术大会(庆州)上口头报告了面向异构 AMR 团队协同运营的分层 DEVS 建模研究。',
 		},
+		ref: { page: 'publications', id: 'amr-2026' },
 	},
 	{
 		date: '2026-06',
@@ -84,6 +85,7 @@ export const news: NewsItem[] = [
 			ja: '韓国CDE学会 2026年冬季学術大会(平昌)で、カテーテル生産ラインのサイクルタイム分析における単独型・連動型シミュレータの比較について口頭発表しました。',
 			zh: '在韩国CDE学会 2026 冬季学术大会(平昌)上口头报告了用于导管生产线节拍时间分析的独立式与联动式仿真器比较研究。',
 		},
+		ref: { page: 'publications', id: 'cde-2026' },
 	},
 	{
 		date: '2025-09',
@@ -97,11 +99,12 @@ export const news: NewsItem[] = [
 	{
 		date: '2025-06',
 		text: {
-			en: 'Gave an oral presentation proposing a DEVS-based simulation model for heterogeneous AMR collaboration across manufacturing processes at the KORMS 2025 Spring Conference (Jeju).',
-			ko: '한국경영과학회 2025 춘계공동학술대회(제주)에서 제조 공정 간 이기종 AMR 협업을 위한 DEVS 기반 시뮬레이션 모델 설계를 구두 발표했습니다.',
-			ja: '韓国経営科学会 2025年春季共同学術大会(済州)で、製造工程間の異種AMR協調のためのDEVSベースシミュレーションモデル設計について口頭発表しました。',
-			zh: '在韩国经营科学会 2025 春季联合学术大会(济州)上口头报告了面向跨制造工序异构 AMR 协同的基于 DEVS 的仿真模型设计。',
+			en: 'Gave an oral presentation proposing a DEVS-based simulation model for heterogeneous AMR collaboration across manufacturing processes at the 2025 Joint Spring Conference of the Korea Society for Simulation (Jeju).',
+			ko: '한국시뮬레이션학회 2025 춘계공동학술대회(제주)에서 제조 공정 간 이기종 AMR 협업을 위한 DEVS 기반 시뮬레이션 모델 설계를 구두 발표했습니다.',
+			ja: '韓国シミュレーション学会 2025年春季共同学術大会(済州)で、製造工程間の異種AMR協調のためのDEVSベースシミュレーションモデル設計について口頭発表しました。',
+			zh: '在韩国仿真学会 2025 春季联合学术大会(济州)上口头报告了面向跨制造工序异构 AMR 协同的基于 DEVS 的仿真模型设计。',
 		},
+		ref: { page: 'publications', id: 'amr-2025' },
 	},
 	{
 		date: '2025-04',
